@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1">
+<!--            fx:controller="com.example.ambulance_dispatch.controller.DispatcherController">-->
+
+    <!-- Title -->
+    <top>
+        <Label text="Ambulance Dispatcher Dashboard"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <!-- Table in Center -->
+    <center>
+        <TableView fx:id="callTable" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colName" text="Caller Name" prefWidth="150"/>
+                <TableColumn fx:id="colPhone" text="Phone" prefWidth="100"/>
+                <TableColumn fx:id="colLocation" text="Location" prefWidth="150"/>
+                <TableColumn fx:id="colType" text="Incident Type" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="colLastUpdate" text="Last Update" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Update Form on Right -->
+    <right>
+        <VBox spacing="10">
+            <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Update Selected Call"/>
+            <TextArea fx:id="updateNotes" promptText="Update notes"/>
+            <ComboBox fx:id="updateStatus"/>
+            <Button text="Save Update" onAction="#handleUpdateCall"/>
+        </VBox>
+    </right>
+
+    <!-- New Call Form at Bottom -->
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+             </padding>
+            <TextField fx:id="callerName" promptText="Caller Name"/>
+            <TextField fx:id="callerPhone" promptText="Phone"/>
+            <TextField fx:id="incidentLocation" promptText="Location"/>
+            <ComboBox fx:id="incidentType"/>
+            <TextArea fx:id="callNotes" promptText="Notes" prefRowCount="1"/>
+            <Button text="Save New Call" onAction="#handleSaveNewCall"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
